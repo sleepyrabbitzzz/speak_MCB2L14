@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI 語音口說教練</title>
+    <title>AI 语音口说教练</title>
     <style>
         :root {
             --primary: #3498db;
@@ -12,7 +12,7 @@
         }
 
         body {
-            font-family: "微軟正黑體", sans-serif;
+            font-family: "微软正黑体", sans-serif;
             background-color: #f4f6f7;
             display: flex;
             flex-direction: column;
@@ -23,7 +23,7 @@
             overflow: hidden;
         }
 
-        /* 遊戲容器 */
+        /* 游戏容器 */
         .game-card {
             background: white;
             width: 90%;
@@ -37,7 +37,7 @@
 
         h1 { margin-top: 0; color: #333; font-size: 1.5em;}
         
-        /* 題目顯示區 (英文) */
+        /* 题目显示区 (英文) */
         .question-box {
             font-size: 2.5em;
             font-weight: bold;
@@ -51,7 +51,7 @@
 
         .hint { color: #7f8c8d; font-size: 1em; margin-bottom: 30px; }
 
-        /* 麥克風按鈕 */
+        /* 麦克风按钮 */
         .mic-btn {
             width: 100px;
             height: 100px;
@@ -79,7 +79,7 @@
             animation: pulse 1.5s infinite;
         }
 
-        /* 辨識結果顯示 */
+        /* 辨识结果显示 */
         .result-text {
             margin-top: 20px;
             font-size: 1.5em;
@@ -94,7 +94,7 @@
             color: #aaa;
         }
 
-        /* 答對/答錯動畫 */
+        /* 答对/答错动画 */
         .feedback-overlay {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -121,7 +121,7 @@
             z-index: 10;
         }
 
-        /* 進度條 */
+        /* 进度条 */
         .progress-container {
             width: 100%;
             background: #eee;
@@ -148,10 +148,10 @@
 <body>
 
     <div class="game-card" id="card-area">
-        <h1>🗣️ 口說挑戰 (Speak Up)</h1>
+        <h1>🗣️ 口说挑战 (Speak Up)</h1>
         
         <div class="question-box" id="question-display">Ready?</div>
-        <div class="hint">請說出上列單字的<b>中文</b></div>
+        <div class="hint">请说出上列单字的<b>中文</b></div>
 
         <div style="display:flex; justify-content:center;">
             <button class="mic-btn" id="mic-btn" onclick="toggleListening()">
@@ -163,7 +163,7 @@
         </div>
 
         <div class="result-text" id="transcript-display">...</div>
-        <div class="status-msg" id="status-display">點擊麥克風開始</div>
+        <div class="status-msg" id="status-display">点击麦克风开始</div>
 
         <div class="progress-container">
             <div class="progress-bar" id="progress-bar"></div>
@@ -175,13 +175,13 @@
     <script src="words.js"></script>
 
     <script>
-        // --- 檢查瀏覽器支援 ---
+        // --- 检查浏览器支持 ---
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
         if (!SpeechRecognition) {
-            alert("您的瀏覽器不支援語音辨識功能。請使用 Google Chrome 或 Microsoft Edge。");
+            alert("您的浏览器不支持语音识别功能。请使用 Google Chrome 或 Microsoft Edge。");
         }
 
-        // --- 變數設定 ---
+        // --- 变量设定 ---
         let recognition;
         let isListening = false;
         let currentWordObj = null;
@@ -202,26 +202,26 @@
             alert("找不到 words.js");
         }
 
-        // --- 初始化語音辨識 ---
+        // --- 初始化语音识别 ---
         function setupRecognition() {
             recognition = new SpeechRecognition();
-            recognition.lang = 'zh-TW'; // 設定辨識語言為繁體中文
-            recognition.interimResults = false; // 不需要即時顯示，等講完再顯示
+            recognition.lang = 'zh-TW'; // 设定辨识语言为繁体中文
+            recognition.interimResults = false; // 不需要实时显示，等讲完再显示
             recognition.maxAlternatives = 1;
 
             recognition.onstart = function() {
                 isListening = true;
                 micBtn.classList.add('listening');
-                statusDisplay.textContent = "正在聆聽...請說中文";
+                statusDisplay.textContent = "正在聆听...请说中文";
                 transcriptDisplay.textContent = "...";
             };
 
             recognition.onend = function() {
                 isListening = false;
                 micBtn.classList.remove('listening');
-                // 如果不是手動停止，且還沒判斷出結果，恢復提示
-                if (statusDisplay.textContent.includes("聆聽")) {
-                     statusDisplay.textContent = "點擊麥克風重試";
+                // 如果不是手动停止，且还没判断出结果，恢复提示
+                if (statusDisplay.textContent.includes("聆听")) {
+                     statusDisplay.textContent = "点击麦克风重试";
                 }
             };
 
@@ -234,13 +234,13 @@
             };
 
             recognition.onerror = function(event) {
-                statusDisplay.textContent = "發生錯誤: " + event.error;
+                statusDisplay.textContent = "发生错误: " + event.error;
                 micBtn.classList.remove('listening');
                 isListening = false;
             };
         }
 
-        // --- 遊戲邏輯 ---
+        // --- 游戏逻辑 ---
         function initGame() {
             if (SpeechRecognition) setupRecognition();
             queue = [...wordData].sort(() => 0.5 - Math.random()); // 洗牌
@@ -251,19 +251,19 @@
         function nextQuestion() {
             if (queue.length === 0) {
                 questionDisplay.textContent = "完成！";
-                statusDisplay.textContent = "所有單字練習完畢";
+                statusDisplay.textContent = "所有单字练习完毕";
                 transcriptDisplay.textContent = "";
                 micBtn.style.display = 'none';
                 return;
             }
 
             currentWordObj = queue.pop();
-            // 顯示英文意思
+            // 显示英文意思
             questionDisplay.textContent = currentWordObj.meaning;
             transcriptDisplay.textContent = "...";
-            statusDisplay.textContent = "點擊麥克風回答";
+            statusDisplay.textContent = "点击麦克风回答";
             
-            // 更新進度條
+            // 更新进度条
             let progress = ((total - queue.length) / total) * 100;
             progressBar.style.width = `${progress}%`;
         }
@@ -279,22 +279,22 @@
         }
 
         function checkAnswer(userSaid) {
-            // 移除標點符號與空白，確保比對準確
+            // 移除标点符号与空白，确保比对准确
             let cleanUser = userSaid.replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, "");
             let cleanTarget = currentWordObj.word.replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, "");
 
-            // 模糊比對 (如果使用者說的包含目標字，或是目標字包含使用者說的)
-            // 為了更嚴謹，建議用完全比對: cleanUser === cleanTarget
+            // 模糊比对 (如果用户说的包含目标字，或是目标字包含用户说的)
+            // 为了更严谨，建议用完全比对: cleanUser === cleanTarget
             if (cleanUser === cleanTarget || cleanUser.includes(cleanTarget)) {
-                // 答對
+                // 答对
                 showFeedback(true);
-                speak("正確"); // 電腦給予語音回饋
+                speak("正确"); // 计算机给予语音回馈
                 setTimeout(nextQuestion, 1500);
             } else {
-                // 答錯
+                // 答错
                 showFeedback(false);
-                statusDisplay.textContent = `正確應該是: ${currentWordObj.word}`;
-                // 不切換下一題，讓學生重試
+                statusDisplay.textContent = `正确应该是: ${currentWordObj.word}`;
+                // 不切换下一题，让学生重试
             }
         }
 
@@ -307,7 +307,7 @@
             }, 1000);
         }
 
-        // 簡單的語音回饋
+        // 简单的语音回馈
         function speak(text) {
             if ('speechSynthesis' in window) {
                 const u = new SpeechSynthesisUtterance(text);
@@ -316,7 +316,7 @@
             }
         }
 
-        // 啟動
+        // 启动
         initGame();
 
     </script>
